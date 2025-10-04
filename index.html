@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PathFinder – Career Navigator</title>
+  <meta name="description" content="Discover careers, map skills, and get a personalized learning roadmap." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="logo">🎯</div>
+      <div class="title">PathFinder</div>
+    </div>
+    <div class="subtitle">AI-assisted career discovery, skill gaps, and learning roadmap</div>
+  </header>
+
+  <main class="container">
+    <aside class="steps">
+      <div class="step" data-step="welcome">Welcome</div>
+      <div class="step" data-step="interests">Interests</div>
+      <div class="step" data-step="skills">Skills</div>
+      <div class="step" data-step="workstyle">Work Style</div>
+      <div class="step" data-step="goals">Goals</div>
+      <div class="step" data-step="results">Results</div>
+    </aside>
+
+    <section class="content">
+      <!-- Welcome -->
+      <section class="panel active" id="panel-welcome">
+        <h1>Find your best-fit career path</h1>
+        <p>Answer a few quick questions. We'll recommend roles, show your skill gaps, and build a learning plan.</p>
+        <div class="cta-group">
+          <button class="btn primary" data-next="interests">Get Started</button>
+          <button class="btn ghost" id="resumeBtn" title="Load your last session if available">Resume Previous</button>
+        </div>
+      </section>
+
+      <!-- Interests -->
+      <section class="panel" id="panel-interests">
+        <h2>What topics interest you?</h2>
+        <p>Select all that apply.</p>
+        <div class="grid-3" id="interestsList">
+          <!-- populated by JS -->
+        </div>
+        <div class="nav">
+          <button class="btn" data-prev="welcome">Back</button>
+          <button class="btn primary" data-next="skills">Next</button>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section class="panel" id="panel-skills">
+        <h2>Rate your current skills</h2>
+        <p>0 = No experience, 5 = Expert</p>
+        <div class="skills-list" id="skillsList">
+          <!-- populated by JS -->
+        </div>
+        <div class="nav">
+          <button class="btn" data-prev="interests">Back</button>
+          <button class="btn primary" data-next="workstyle">Next</button>
+        </div>
+      </section>
+
+      <!-- Work Style -->
+      <section class="panel" id="panel-workstyle">
+        <h2>How do you prefer to work?</h2>
+        <div class="grid-2">
+          <label class="card radio">
+            <input type="radio" name="workstyle" value="individual" checked />
+            <div>
+              <div class="card-title">Individually</div>
+              <div class="card-sub">Deep focus, independent tasks</div>
+            </div>
+          </label>
+          <label class="card radio">
+            <input type="radio" name="workstyle" value="collaborative" />
+            <div>
+              <div class="card-title">Collaboratively</div>
+              <div class="card-sub">Team-based, cross-functional</div>
+            </div>
+          </label>
+          <label class="card radio">
+            <input type="radio" name="workstyle" value="customer-facing" />
+            <div>
+              <div class="card-title">Customer-facing</div>
+              <div class="card-sub">Communication-heavy, stakeholder focus</div>
+            </div>
+          </label>
+        </div>
+        <div class="nav">
+          <button class="btn" data-prev="skills">Back</button>
+          <button class="btn primary" data-next="goals">Next</button>
+        </div>
+      </section>
+
+      <!-- Goals -->
+      <section class="panel" id="panel-goals">
+        <h2>Your goals and constraints</h2>
+        <div class="grid-2">
+          <label class="field">
+            <span>Learning time available per week (hours)</span>
+            <input type="number" id="goalHours" min="1" max="80" step="1" value="5" />
+          </label>
+          <label class="field">
+            <span>Target timeline (months)</span>
+            <input type="number" id="goalMonths" min="1" max="36" step="1" value="6" />
+          </label>
+          <label class="field">
+            <span>Preferred industry</span>
+            <select id="goalIndustry">
+              <option value="any" selected>Any</option>
+              <option>Software</option>
+              <option>Data/AI</option>
+              <option>Cybersecurity</option>
+              <option>Product/Design</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Geography preference</span>
+            <select id="goalGeo">
+              <option value="any" selected>Any</option>
+              <option>Remote</option>
+              <option>On-site</option>
+              <option>Hybrid</option>
+            </select>
+          </label>
+        </div>
+        <div class="nav">
+          <button class="btn" data-prev="workstyle">Back</button>
+          <button class="btn primary" id="seeResultsBtn">See Results</button>
+        </div>
+      </section>
+
+      <!-- Results -->
+      <section class="panel" id="panel-results">
+        <h2>Your personalized results</h2>
+        <div class="results">
+          <div>
+            <h3>Recommended Roles</h3>
+            <div id="roleRecommendations" class="cards"></div>
+          </div>
+          <div>
+            <h3>Top Skill Gaps</h3>
+            <div id="skillGaps" class="gaps"></div>
+          </div>
+          <div>
+            <h3>Learning Roadmap</h3>
+            <ol id="learningPlan" class="plan"></ol>
+          </div>
+        </div>
+        <div class="nav">
+          <button class="btn" data-prev="goals">Back</button>
+          <button class="btn" id="saveBtn">Save Progress</button>
+          <button class="btn primary" id="resetBtn">Start Over</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div>Made for the AI & ML Challenge – Career Confusion Crisis</div>
+    <div class="small">No account required. Data saved locally in your browser.</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
